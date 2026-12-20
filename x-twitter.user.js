@@ -132,7 +132,6 @@
       dl(url, `${getHandle(videoEl)}_${tweetId}${idx ? '_' + idx : ''}.mp4`);
     }
 
-    // ── A. แทนที่แถว "Download video" ในเมนูเฟือง ────────────────────────────
     function decorateMenu(menu) {
       if (menu.dataset.dgTwDone) return;
       const items = [...menu.querySelectorAll(SEL.menuitem)];
@@ -171,7 +170,6 @@
       menu.dataset.dgTwDone = '1';
     }
 
-    // ── B. ปุ่มลอยมุมซ้ายบนของ player ────────────────────────────────────────
     function createButton(videoEl) {
       const player = playerOf(videoEl);
       if (!player) return;
@@ -268,7 +266,6 @@
     }, true);
   }
 
-  // ─── 2) ContentWarning remover ─────────────────────────────────────────────
   function initContentWarningRemover() {
     function sweep() {
       let n = 0;
@@ -291,8 +288,7 @@
     new MutationObserver(() => { if (sweep()) console.log(TAG, 'cw swept'); })
       .observe(document.body, { childList: true, subtree: true });
   }
-
-  // ─── UI: แท็บข้าง + popup toggle ───────────────────────────────────────────
+  
   const plugins = [
     { label: 'VideoDownloader', type: 'toggle', key: 'devg0d-tw-video', init: initVideoDownloader,
       name: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8b949e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px"><path d="M15 10l4.553-2.069A1 1 0 0 1 21 8.82v6.36a1 1 0 0 1-1.447.89L15 14M3 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>VideoDownloader' },
